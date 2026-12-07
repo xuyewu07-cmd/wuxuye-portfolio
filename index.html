@@ -1,0 +1,457 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>吴栩烨 WU XUYE — AIGC 内容制作 / 影像剪辑</title>
+  <meta name="description" content="吴栩烨，南宁理工学院数字媒体艺术专业在读，方向 AIGC 内容制作与影像剪辑。12 支影像、11 件视觉设计，涵盖校园综艺、AI 短片、信息流、口播、AE 特效、海报与文创。">
+  <meta name="author" content="吴栩烨 WU XUYE">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="吴栩烨 WU XUYE — AIGC 内容制作 / 影像剪辑">
+  <meta property="og:description" content="AIGC 内容制作 / 影像剪辑 / 视觉设计。12 支影像，11 件视觉设计。">
+  <meta property="og:image" content="assets/works/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <noscript>
+    <style>
+      .loader, .cursor, .grain, .scroll-progress { display: none !important; }
+      .hero__word .char__inner, [data-blur], .reveal, .work__item { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .hero__note { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 预加载：胶片计数器 -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__row loader__row--top">
+      <span>WU XUYE — PORTFOLIO 2026</span>
+      <span>SHANGHAI / CN</span>
+    </div>
+    <div class="loader__center">
+      <span class="loader__label">BUILDING TIMELINE</span>
+      <span class="loader__count" id="loaderCount">000</span>
+    </div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+    <div class="loader__row loader__row--bottom">
+      <span>AIGC / EDIT / DESIGN</span>
+      <span>LOADING ASSETS</span>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- 自定义光标 -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__ring"><span class="cursor__label" id="cursorLabel"></span></span>
+    <span class="cursor__dot"></span>
+  </div>
+  <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+
+  <!-- 页头 -->
+  <header class="site-head" id="siteHead">
+    <a class="brand" href="#top" aria-label="吴栩烨 WU XUYE 首页">
+      <span class="brand__mark">WX<span>®</span></span>
+      <span class="brand__sub">WU XUYE<br>AIGC / EDITOR</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a class="nav__link" href="#about"><span class="nav__num">01</span><span class="nav__zh">关于</span><span class="nav__en" data-scramble="ABOUT">ABOUT</span></a>
+      <a class="nav__link" href="#work"><span class="nav__num">02</span><span class="nav__zh">作品</span><span class="nav__en" data-scramble="WORK">WORK</span></a>
+      <a class="nav__link" href="#reel"><span class="nav__num">03</span><span class="nav__zh">精选</span><span class="nav__en" data-scramble="FEATURED">FEATURED</span></a>
+      <a class="nav__link" href="#contact"><span class="nav__num">05</span><span class="nav__zh">联系</span><span class="nav__en" data-scramble="CONTACT">CONTACT</span></a>
+    </nav>
+
+    <div class="head-meta">
+      <span class="head-meta__status"><i></i>可接新项目</span>
+      <span class="head-meta__clock" id="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏 -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/works/hero.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+      </div>
+      <div class="hero__scan" aria-hidden="true"></div>
+
+      <div class="hero__eyebrow">
+        <span>PORTFOLIO / 2026</span>
+        <span class="hero__eyebrow-mid">AIGC 内容制作 · 影像剪辑</span>
+        <span>22°32′N / 114°03′E</span>
+      </div>
+
+      <h1 class="hero__title" data-proximity>
+        <span class="hero__line"><span class="hero__word" data-split>把画面</span></span>
+        <span class="hero__line hero__line--2">
+          <span class="hero__word hero__word--outline" data-split>剪成</span>
+          <span class="hero__note">( CUT INTO FEELING )</span>
+        </span>
+        <span class="hero__line hero__line--3">
+          <span class="hero__word hero__serif" data-split>情绪</span><span class="hero__stop">。</span>
+        </span>
+      </h1>
+
+      <div class="hero__foot">
+        <div class="hero__intro">
+          <p class="hero__lead">用 AI 生成画面，也用剪辑把画面变成叙事。<br>12 支影像 · 11 件视觉设计 · 深圳。</p>
+          <ul class="hero__meta">
+            <li><span>BASE</span>深圳 / 远程</li>
+            <li><span>STATUS</span>2027 届在读</li>
+            <li><span>TOOLS</span>Pr · AE · 即梦 · 可灵</li>
+          </ul>
+        </div>
+
+        <a class="hero__reel" href="#reel" data-cursor="播放" data-magnet style="--magnet: 12px">
+          <span class="hero__reel-img">
+            <img src="assets/works/poster/mood-quickcut.jpg" alt="精选片段《快切》封面" width="1600" height="900">
+            <span class="hero__reel-play" aria-hidden="true"></span>
+          </span>
+          <span class="hero__reel-meta">
+            <span>FEATURED CUT / 快切</span>
+            <span>00:08</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="hero__base">
+        <span class="hero__scroll"><i></i>SCROLL TO CUT</span>
+        <span>AIGC / EDIT / DESIGN</span>
+      </div>
+    </section>
+
+    <!-- 滚动字幕带 -->
+    <div class="marquee marquee--band" data-marquee data-speed="0.55" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>校园综艺 <em>CAMPUS SHOW</em></span><span class="sep">✳</span>
+          <span>情绪视频 <em>MOOD CUT</em></span><span class="sep">✳</span>
+          <span>信息流 <em>PERFORMANCE</em></span><span class="sep">✳</span>
+          <span>口播 <em>TALKING HEAD</em></span><span class="sep">✳</span>
+          <span>AE 特效 <em>MOTION</em></span><span class="sep">✳</span>
+          <span>AIGC <em>AI FILM</em></span><span class="sep">✳</span>
+          <span>海报设计 <em>POSTER</em></span><span class="sep">✳</span>
+          <span>文创设计 <em>CULTURAL</em></span><span class="sep">✳</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>校园综艺 <em>CAMPUS SHOW</em></span><span class="sep">✳</span>
+          <span>情绪视频 <em>MOOD CUT</em></span><span class="sep">✳</span>
+          <span>信息流 <em>PERFORMANCE</em></span><span class="sep">✳</span>
+          <span>口播 <em>TALKING HEAD</em></span><span class="sep">✳</span>
+          <span>AE 特效 <em>MOTION</em></span><span class="sep">✳</span>
+          <span>AIGC <em>AI FILM</em></span><span class="sep">✳</span>
+          <span>海报设计 <em>POSTER</em></span><span class="sep">✳</span>
+          <span>文创设计 <em>CULTURAL</em></span><span class="sep">✳</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 关于 -->
+    <section class="about section" id="about">
+      <header class="section-head reveal">
+        <div class="section-head__index"><span>01</span><span data-scramble="ABOUT">ABOUT</span></div>
+        <h2 class="section-head__title">关于我</h2>
+        <p class="section-head__note">AIGC 内容制作 / 影像剪辑<br>深圳 · 2027 届</p>
+      </header>
+
+      <div class="about__grid">
+        <figure class="about__portrait reveal" data-tilt>
+          <div class="about__portrait-inner">
+            <div class="profile-card">
+              <span class="profile-card__glow" aria-hidden="true"></span>
+              <span class="profile-card__beam" aria-hidden="true"></span>
+              <span class="profile-card__monogram" aria-hidden="true">WX</span>
+              <div class="profile-card__top">
+                <span>2026 PORTFOLIO / 01</span>
+                <i class="profile-card__dot" aria-hidden="true"></i>
+              </div>
+              <div class="profile-card__center">
+                <p class="profile-card__name">吴栩烨</p>
+                <p class="profile-card__en">WU XUYE</p>
+                <span class="profile-card__rule" aria-hidden="true"></span>
+                <p class="profile-card__role">AIGC 内容制作 / 剪辑 / 视觉设计</p>
+              </div>
+              <div class="profile-card__bottom">
+                <span>SHENZHEN / CN</span>
+                <span>2027</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="about__copy">
+          <p class="about__lead" data-blur>用 AI 生成画面，也用剪辑把画面变成叙事。</p>
+          <div class="about__body">
+            <p data-blur>我是吴栩烨，南宁理工学院数字媒体艺术专业 2023 级本科生，方向是 AIGC 内容制作与影像剪辑。21 岁，现居深圳。</p>
+            <p data-blur>课程覆盖虚拟现实设计、电视栏目包装、数字影视特效与短片制作。2026 年完成校园综艺短片、赛博朋克 AI 视觉短片和全国大学生广告艺术大赛项目，独立走过剧本 → 分镜 → AI 生成 → 后期整合的全链路。</p>
+          </div>
+
+          <div class="about__resume">
+            <div class="about__resume-head"><span>RESUME / 简历</span><span>2023 — 2027</span></div>
+            <div class="about__resume-row"><span>求职</span><p><strong>AIGC 内容制作</strong> 影像剪辑 / 视觉设计 <span>2027 届</span></p></div>
+            <div class="about__resume-row"><span>联系</span><p><a href="mailto:3045126587@qq.com">3045126587@qq.com</a></p></div>
+            <div class="about__resume-row"><span>教育</span><p><strong>南宁理工学院</strong> 数字媒体艺术 · 本科 <span>2023.9 — 2027.6</span></p></div>
+            <div class="about__resume-row"><span>校园</span><p><strong>图管会组织部</strong> 干事 / 小组长 <span>2023.9 — 2024.9</span></p></div>
+            <div class="about__resume-row"><span>项目</span><p>校园综艺短片 · 赛博朋克 AI 视觉短片 · 全国大学生广告艺术大赛 <span>2026</span></p></div>
+            <div class="about__resume-row"><span>奖项</span><p>优秀干事 · 校级三等奖学金 · 学习进步奖 <span>2023 — 2026</span></p></div>
+          </div>
+
+          <div class="about__skills">
+            <span class="about__skills-label">TOOLS</span>
+            <ul>
+              <li>Premiere Pro</li><li>After Effects</li><li>Photoshop</li><li>Illustrator</li>
+              <li>即梦</li><li>可灵</li><li>ChatGPT</li><li>AIGC 全链路</li><li>原型设计</li>
+            </ul>
+          </div>
+
+          <p class="about__portfolio">完整作品集：<a href="https://www.bilibili.com/video/BV1vAW76qEBC/" target="_blank" rel="noopener">Bilibili ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 作品归档 -->
+    <section class="work section" id="work">
+      <header class="section-head reveal">
+        <div class="section-head__index"><span>02</span><span data-scramble="SELECTED WORKS">SELECTED WORKS</span></div>
+        <h2 class="section-head__title">作品归档</h2>
+        <p class="section-head__note">12 支影像，11 件视觉设计。<br>按类别排列，点开查看。</p>
+      </header>
+
+      <nav class="work-index" id="workIndex" aria-label="作品分类"></nav>
+      <div class="work-groups" id="workGroups"></div>
+      <noscript><p class="work__hint">作品库由 JavaScript 渲染；启用脚本后查看，或直接浏览 assets/works/ 目录。</p></noscript>
+    </section>
+
+    <!-- 03 精选片段 -->
+    <section class="reel section" id="reel">
+      <header class="section-head section-head--tight reveal">
+        <div class="section-head__index"><span>03</span><span data-scramble="FEATURED CUT">FEATURED CUT</span></div>
+        <h2 class="section-head__title">八秒<br>一次呼吸</h2>
+        <p class="section-head__note">情绪视频 / 快切 / 00:08<br>建议全屏，声音开大。</p>
+      </header>
+
+      <div class="reel__stage" id="reelStage" data-reel>
+        <video src="assets/works/video/mood-quickcut.mp4"
+               poster="assets/works/poster/mood-quickcut.jpg"
+               playsinline preload="metadata" loop
+               aria-label="精选片段：快切"></video>
+        <div class="reel__hud" aria-hidden="true">
+          <span class="reel__rec"><i></i>REC</span>
+          <span id="reelTime">00:00:00:00</span>
+          <span>30 FPS · 16:9</span>
+        </div>
+        <div class="reel__corner reel__corner--tl" aria-hidden="true"></div>
+        <div class="reel__corner reel__corner--br" aria-hidden="true"></div>
+
+        <button class="reel__play" id="reelPlay" type="button" aria-label="播放精选片段" data-cursor="播放" data-magnet style="--magnet: 10px">
+          <span class="reel__play-icon" aria-hidden="true"></span>
+          <span class="reel__play-label">PLAY CUT</span>
+        </button>
+
+        <div class="reel__bottom">
+          <div class="reel__progress"><span id="reelProgress"></span></div>
+          <span class="reel__duration" id="reelDuration">00:00 / 00:08</span>
+        </div>
+      </div>
+
+      <div class="reel__caption reveal">
+        <p class="reel__quote">“快切不是快，是让情绪在正确的帧上停一下。”</p>
+        <p class="reel__byline">— 情绪视频 / 快切</p>
+        <p class="reel__placeholder">点击播放键 · 8 秒精选片段</p>
+      </div>
+    </section>
+
+    <!-- 数据 -->
+    <section class="numbers" aria-label="作品数据">
+      <div class="numbers__item reveal">
+        <span class="numbers__value"><span data-count="12">0</span></span>
+        <span class="numbers__label">影像作品</span>
+        <span class="numbers__en">VIDEO WORKS</span>
+      </div>
+      <div class="numbers__item reveal">
+        <span class="numbers__value"><span data-count="8" data-pad="2">00</span></span>
+        <span class="numbers__label">创作分类</span>
+        <span class="numbers__en">DISCIPLINES</span>
+      </div>
+      <div class="numbers__item reveal">
+        <span class="numbers__value"><span data-count="11" data-pad="2">00</span></span>
+        <span class="numbers__label">视觉设计</span>
+        <span class="numbers__en">DESIGN PIECES</span>
+      </div>
+      <div class="numbers__item reveal">
+        <span class="numbers__value"><span data-count="23" data-pad="2">00</span></span>
+        <span class="numbers__label">全部作品</span>
+        <span class="numbers__en">TOTAL PIECES</span>
+      </div>
+    </section>
+
+    <!-- 04 服务 -->
+    <section class="services section" id="services">
+      <header class="section-head reveal">
+        <div class="section-head__index"><span>04</span><span data-scramble="SERVICES">SERVICES</span></div>
+        <h2 class="section-head__title">我能做什么</h2>
+        <p class="section-head__note">从 AI 分镜到最终交付，<br>也可以只接手其中一段。</p>
+      </header>
+
+      <div class="acc" id="accordion">
+        <div class="acc__item is-open">
+          <button class="acc__head" type="button" aria-expanded="true" aria-controls="svc-1">
+            <span class="acc__num">01</span>
+            <span class="acc__title">AIGC 内容 <em>AIGC</em></span>
+            <span class="acc__hint">分镜 / 图生视频 / 全链路</span>
+            <span class="acc__plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc__panel" id="svc-1">
+            <div class="acc__inner">
+              <p>从剧本、分镜到 AI 生成与后期整合。使用即梦、可灵、ChatGPT 等工具完成角色、场景与镜头生成，再用剪辑把 20 组以上镜头接成完整叙事。</p>
+              <ul><li>剧本与分镜</li><li>AI 图生视频</li><li>角色与场景</li><li>全链路整合</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc__item">
+          <button class="acc__head" type="button" aria-expanded="false" aria-controls="svc-2">
+            <span class="acc__num">02</span>
+            <span class="acc__title">视频剪辑 <em>EDIT</em></span>
+            <span class="acc__hint">结构 / 节奏 / 成片</span>
+            <span class="acc__plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc__panel" id="svc-2">
+            <div class="acc__inner">
+              <p>素材梳理、正片剪辑、字幕花字包装、音效配乐。校园综艺、信息流、口播、情绪短片都可以，按平台和时长交付。</p>
+              <ul><li>素材梳理</li><li>正片剪辑</li><li>字幕与花字</li><li>音效与配乐</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc__item">
+          <button class="acc__head" type="button" aria-expanded="false" aria-controls="svc-3">
+            <span class="acc__num">03</span>
+            <span class="acc__title">视觉设计 <em>DESIGN</em></span>
+            <span class="acc__hint">海报 / 文创 / 版式</span>
+            <span class="acc__plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc__panel" id="svc-3">
+            <div class="acc__inner">
+              <p>海报、节日主视觉、文创展板与版式设计；能把同一套视觉语言延展到不同尺寸和媒介。</p>
+              <ul><li>海报设计</li><li>文创展板</li><li>版式与字体</li><li>色彩系统</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc__item">
+          <button class="acc__head" type="button" aria-expanded="false" aria-controls="svc-4">
+            <span class="acc__num">04</span>
+            <span class="acc__title">动态包装 <em>MOTION</em></span>
+            <span class="acc__hint">片头 / 特效 / 图形</span>
+            <span class="acc__plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc__panel" id="svc-4">
+            <div class="acc__inner">
+              <p>AE 片头、转场、字幕与动态图形，让成片更完整。可以单独做包装，也可以跟着整支片子一起交付。</p>
+              <ul><li>片头 / 片尾</li><li>转场与特效</li><li>字幕与信息图形</li><li>动态版式</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 创作范围 -->
+    <section class="clients" aria-label="创作范围与工具">
+      <p class="clients__label">DISCIPLINES / TOOLS</p>
+      <div class="marquee marquee--logos" data-marquee data-speed="0.32">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>AIGC</span><span class="sep">✳</span><span>剪辑 EDIT</span><span class="sep">✳</span>
+            <span>视觉设计 DESIGN</span><span class="sep">✳</span><span>海报 POSTER</span><span class="sep">✳</span>
+            <span>文创 CULTURAL</span><span class="sep">✳</span><span>包装 MOTION</span><span class="sep">✳</span>
+            <span>竖屏 VERTICAL</span><span class="sep">✳</span><span>分镜 STORYBOARD</span><span class="sep">✳</span>
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            <span>AIGC</span><span class="sep">✳</span><span>剪辑 EDIT</span><span class="sep">✳</span>
+            <span>视觉设计 DESIGN</span><span class="sep">✳</span><span>海报 POSTER</span><span class="sep">✳</span>
+            <span>文创 CULTURAL</span><span class="sep">✳</span><span>包装 MOTION</span><span class="sep">✳</span>
+            <span>竖屏 VERTICAL</span><span class="sep">✳</span><span>分镜 STORYBOARD</span><span class="sep">✳</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 联系 -->
+    <section class="contact section" id="contact">
+      <header class="section-head reveal">
+        <div class="section-head__index"><span>05</span><span data-scramble="CONTACT">CONTACT</span></div>
+        <h2 class="section-head__title">聊一聊</h2>
+        <p class="section-head__note">可接新项目。<br>剪辑、海报、文创、AIGC，都聊。</p>
+      </header>
+
+      <div class="contact__grid">
+        <div class="contact__main">
+          <h2 class="contact__title">有个项目<br><span class="contact__serif">想一起做</span>？</h2>
+          <a class="contact__mail" href="mailto:3045126587@qq.com" data-cursor="写信" data-magnet style="--magnet: 8px">3045126587@qq.com</a>
+          <p class="contact__tip">邮件里附上片长或尺寸、素材量和大概的上线时间，我会在 24 小时内回复。</p>
+        </div>
+
+        <aside class="contact__aside">
+          <div class="contact__block">
+            <span class="contact__label">PORTFOLIO</span>
+            <a href="https://www.bilibili.com/video/BV1vAW76qEBC/" target="_blank" rel="noopener" data-cursor="打开">Bilibili ↗</a>
+          </div>
+          <div class="contact__block">
+            <span class="contact__label">LOCAL TIME</span>
+            <span class="contact__clock" id="clockBig">--:--:--</span>
+            <span class="contact__place">深圳 · 中国 / GMT+8</span>
+          </div>
+          <div class="contact__block">
+            <span class="contact__label">STATUS</span>
+            <span class="contact__status"><i></i>OPEN FOR PROJECTS</span>
+            <span class="contact__place">深圳 / 远程</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>© 2026 吴栩烨 WU XUYE</span>
+    <span class="site-foot__mid">AIGC / 剪辑 / 视觉设计 — 深圳</span>
+    <a href="#top" data-cursor="顶部">回到顶部 ↑</a>
+  </footer>
+
+  <!-- 作品灯箱 -->
+  <div class="viewer" id="viewer" hidden>
+    <div class="viewer__scrim" data-viewer-close></div>
+    <div class="viewer__panel" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" tabindex="-1">
+      <header class="viewer__top">
+        <span class="viewer__count" id="viewerCount">01 / 23</span>
+        <span class="viewer__cat" id="viewerCat">校园综艺</span>
+        <button class="viewer__close" type="button" data-viewer-close aria-label="关闭作品预览">关闭 <span>ESC</span></button>
+      </header>
+      <div class="viewer__stage" id="viewerStage"></div>
+      <footer class="viewer__foot">
+        <div class="viewer__info">
+          <h2 id="viewerTitle">作品标题</h2>
+          <p id="viewerMeta">分类 · 信息</p>
+        </div>
+        <div class="viewer__nav">
+          <button type="button" id="viewerPrev" aria-label="上一个作品" data-cursor="上一个">←</button>
+          <button type="button" id="viewerNext" aria-label="下一个作品" data-cursor="下一个">→</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/works-data.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.tmp/
+作品集/
+.ffmpeg/
+.tools/
+.browser*/
+.DS_Store
+Thumbs.db
