@@ -8,6 +8,21 @@
 
 **零依赖、零构建，可离线打开。** 所有动画由原生 HTML / CSS / JavaScript 实现，不加载外部字体、CDN 或第三方脚本。
 
+## 线上地址
+
+- **网站**：https://xuyewu07-cmd.github.io/wuxuye-portfolio/
+- **仓库**：https://github.com/xuyewu07-cmd/wuxuye-portfolio
+- **部署方式**：GitHub Pages，`main` 分支根目录；仓库根有 `.nojekyll`，不需要构建
+- **自动部署**：推送到 `main` 后，Pages 会自动重新构建（约 1 分钟）
+
+```bash
+git add .
+git commit -m "更新作品集"
+git push origin main
+```
+
+> GitHub Pages 为公开站点，手机号已从页面和仓库移除，只保留邮箱。`作品集/` 原始素材已在 `.gitignore` 中排除，不会上传。
+
 ![首屏](docs/preview-hero.jpg)
 ![作品归档](docs/preview-work.jpg)
 
@@ -252,13 +267,14 @@ ffmpeg -ss 00:00:05 -i "assets/works/video/新片子.mp4" \
 
 ---
 
-## 尺寸与部署
+## 尺寸与 GitHub Pages 限制
 
-- 网页版视频总计约 215 MB，单文件最大 `campus-01.mp4` 52.7 MB，均小于 GitHub Pages 的单文件 100 MB 限制。
-- 图片与视频均为懒加载；视频只在打开灯箱时才请求，不会拖慢首屏。
-- 全站无外部请求，可离线运行。
-- 如果上传到 GitHub Pages，注意仓库总大小限制（1 GB）；本项目的可部署部分约 222 MB。Netlify / Vercel 更宽松。
-- `作品集/` 与 `.tmp/` 已在 `.gitignore` 中排除；部署时不要上传。
+- 可部署部分约 **219.6 MB / 45 个文件**，网页版视频约 213 MB；最大文件 `campus-01.mp4` **52.7 MB**。
+- GitHub Pages 限制：仓库/发布站点各 **1 GB**、单文件 **100 MB**、每小时 **10 次构建**、每月约 **100 GB 流量**。当前体积在限制内；52.7 MB 会收到 GitHub 的“超过 50 MB 推荐值”提示，但可以正常推送。
+- 视频使用 `video/mp4` 提供，并支持 Range 请求（拖动进度条）；图片与视频均为懒加载，视频只在打开灯箱时才请求。
+- 全站无外部运行时请求，可离线运行。
+- **流量提示**：GitHub Pages 不是视频 CDN。如果访问量变大，建议把 12 支视频迁到 Cloudflare R2 / 对象存储 / Bilibili 嵌入，只把封面和页面留在 Pages。
+- 部署源为 `main` 分支根目录，根目录的 `.nojekyll` 已提交；`作品集/`、`.tools/`、`.tmp/` 均已在 `.gitignore` 中排除。
 
 ---
 
