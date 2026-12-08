@@ -441,130 +441,6 @@
   measureMarquees();
 
   /* ----------------------------------------------------------------------- */
-  /* Showreel player                                                         */
-  /* ----------------------------------------------------------------------- */
-  const reelStage = $('#reelStage');
-  if (reelStage) {
-    const playBtn = $('#reelPlay');
-    const frames = $$('.reel__frame', reelStage);
-    const timeEl = $('#reelTime');
-    const progressEl = $('#reelProgress');
-    const durationEl = $('#reelDuration');
-    const video = $('video', reelStage);
-    const fallbackTotal = 8;
-    let playing = false;
-    let startAt = 0;
-    let elapsed = 0;
-    let activeFrame = 0;
-    let raf = 0;
-
-    const duration = () => {
-      if (video && Number.isFinite(video.duration) && video.duration > 0) return video.duration;
-      return fallbackTotal;
-    };
-
-    const tc = (seconds) => {
-      const s = Math.max(0, seconds);
-      const hh = String(Math.floor(s / 3600)).padStart(2, '0');
-      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-      const ss = String(Math.floor(s % 60)).padStart(2, '0');
-      const ff = String(Math.floor((s % 1) * 30)).padStart(2, '0');
-      return `${hh}:${mm}:${ss}:${ff}`;
-    };
-    const mmss = (seconds) => {
-      const s = Math.max(0, seconds);
-      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-    };
-
-    const setFrame = (idx) => {
-      if (!frames.length || idx === activeFrame) return;
-      frames[activeFrame].classList.remove('is-active');
-      frames[idx].classList.add('is-active');
-      activeFrame = idx;
-    };
-
-    const setUI = (s) => {
-      const total = duration();
-      if (progressEl) progressEl.style.transform = `scaleX(${clamp(s / total, 0, 1)})`;
-      if (timeEl) timeEl.textContent = tc(s);
-      if (durationEl) durationEl.textContent = `${mmss(s)} / ${mmss(total)}`;
-    };
-
-    const loop = (now) => {
-      if (!playing) return;
-      elapsed = ((now - startAt) / 1000) % fallbackTotal;
-      setUI(elapsed);
-      if (frames.length) setFrame(elapsed < 8 ? 0 : elapsed < 16 ? 1 : 2);
-      raf = requestAnimationFrame(loop);
-    };
-
-    const setPlayingUI = (state) => {
-      reelStage.classList.toggle('is-playing', state);
-      if (playBtn) {
-        playBtn.classList.toggle('is-playing', state);
-        playBtn.setAttribute('aria-label', state ? '暂停精选片段' : '播放精选片段');
-        const label = $('.reel__play-label', playBtn);
-        if (label) label.textContent = state ? 'PAUSE CUT' : 'PLAY CUT';
-      }
-    };
-
-    const play = () => {
-      if (playing) return;
-      playing = true;
-      setPlayingUI(true);
-      if (video) {
-        video.play().catch(() => {
-          playing = false;
-          setPlayingUI(false);
-        });
-        return;
-      }
-      startAt = performance.now() - elapsed * 1000;
-      raf = requestAnimationFrame(loop);
-    };
-
-    const pause = () => {
-      if (!playing) return;
-      playing = false;
-      setPlayingUI(false);
-      if (video) video.pause();
-      cancelAnimationFrame(raf);
-    };
-
-    const toggle = () => (playing ? pause() : play());
-
-    if (playBtn) {
-      playBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggle();
-      });
-    }
-    reelStage.addEventListener('click', (e) => {
-      if (e.target.closest('#reelPlay') || e.target.closest('a')) return;
-      toggle();
-    });
-    if (video) {
-      video.addEventListener('loadedmetadata', () => setUI(video.currentTime || 0));
-      video.addEventListener('timeupdate', () => setUI(video.currentTime || 0));
-      video.addEventListener('play', () => {
-        playing = true;
-        setPlayingUI(true);
-      });
-      video.addEventListener('pause', () => {
-        if (video.ended) return;
-        playing = false;
-        setPlayingUI(false);
-      });
-      video.addEventListener('ended', () => {
-        playing = false;
-        setPlayingUI(false);
-        setUI(video.duration || 0);
-      });
-    }
-    setUI(0);
-  }
-
-  /* ----------------------------------------------------------------------- */
   /* Count up                                                                */
   /* ----------------------------------------------------------------------- */
   const counters = $$('[data-count]');
@@ -705,11 +581,10 @@
   }
 
   /* ----------------------------------------------------------------------- */
-  /* Master rAF loop: scroll UI, marquee, cursor, reel expand                */
+  /* Master rAF loop: scroll UI, marquee, cursor                            */
   /* ----------------------------------------------------------------------- */
   const siteHead = $('#siteHead');
   const scrollBar = $('#scrollBar');
-  const reelSection = $('#reel');
   let lastY = window.scrollY;
   let scrollVel = 0;
 
@@ -719,11 +594,6 @@
     if (scrollBar) {
       const max = doc.documentElement.scrollHeight - window.innerHeight;
       scrollBar.style.transform = `scaleX(${max > 0 ? clamp(y / max, 0, 1) : 0})`;
-    }
-    if (reelSection && reelStage) {
-      const r = reelSection.getBoundingClientRect();
-      const p = clamp((window.innerHeight - r.top) / (window.innerHeight * 0.92), 0, 1);
-      reelStage.style.setProperty('--p', p.toFixed(3));
     }
   };
 
@@ -759,14 +629,4 @@
   $$('.contact__block a[href="#"]').forEach((a) => {
     a.addEventListener('click', (e) => e.preventDefault());
   });
-
-  // Make the hero reel link open the showreel section smoothly.
-  const heroReel = $('.hero__reel');
-  if (heroReel) {
-    heroReel.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = $('#reel');
-      if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    });
-  }
 })();

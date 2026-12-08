@@ -2,7 +2,7 @@
 
 一个单页的 AIGC 内容制作 / 剪辑 / 视觉设计作品集。8 个分类、12 支影像、11 件视觉设计，全部来自 `作品集/` 文件夹，已按类别归档到网站中。
 
-页面顺序：首屏 → **关于（简历）** → 作品归档 → 精选 → 数据 → 服务 → 联系。
+页面顺序：首屏 → **关于（简历）** → 作品归档 → 数据 → 服务 → 联系。「精选」区块已移除，《快切》仍保留在「情绪短片」分类里。
 
 深色电影感、胶片颗粒、超大号编辑排版；首屏拆字动效参考了 [Codrops TextCharacterAnimations](https://github.com/codrops/TextCharacterAnimations)，交互动效从 [ReactBits](https://www.reactbits.dev/get-started/index) 挑选并重写。
 
@@ -69,20 +69,20 @@ python -m http.server 8080
 
 | # | 分类 | 类型 | 数量 | 网页版文件 |
 | --- | --- | --- | --- | --- |
-| 01 | 校园综艺 CAMPUS SHOW | 长视频 | 1 | `assets/works/video/campus-01.mp4` |
-| 02 | 情绪视频 MOOD CUT | 横屏视频 | 2 | `mood-timeline.mp4` / `mood-quickcut.mp4` |
-| 03 | 信息流 PERFORMANCE | 竖屏视频 | 3 | `feed-*.mp4` |
-| 04 | 口播 TALKING HEAD | 竖屏视频 | 1 | `talk-01.mp4` |
-| 05 | AE 特效 MOTION GRAPHICS | 横屏视频 | 3 | `ae-*.mp4` |
-| 06 | AIGC AI FILM | 横屏视频 | 2 | `aigc-*.mp4` |
-| 07 | 海报设计 POSTER DESIGN | 图片 | 7 | `assets/works/design/poster-*.jpg` |
-| 08 | 文创设计 CULTURAL PRODUCT | 图片 | 4 | `assets/works/design/board-anlan-*.jpg` |
+| 01 | 信息流 PERFORMANCE | 竖屏视频 | 3 | `feed-*.mp4` |
+| 02 | 口播 TALKING HEAD | 竖屏视频 | 1 | `talk-01.mp4` |
+| 03 | AIGC AI FILM | 横屏视频 | 2 | `aigc-*.mp4` |
+| 04 | AE 特效 MOTION GRAPHICS | 横屏视频 | 3 | `ae-*.mp4` |
+| 05 | 校园综艺 CAMPUS SHOW | 长视频 | 1 | `campus-01.mp4` |
+| 06 | 情绪短片 MOOD FILM | 横屏视频 | 2 | `mood-timeline.mp4` / `mood-quickcut.mp4` |
+| 07 | 文创设计 CULTURAL PRODUCT | 图片 | 4 | `assets/works/design/board-anlan-*.jpg` |
+| 08 | 海报设计 POSTER DESIGN | 图片 | 7 | `assets/works/design/poster-*.jpg` |
 
 - 顶部有一排**分类索引**，点击直接跳到对应分类；桌面端吸顶，移动端自动换成两行静态导航。
 - 视频卡片显示真实封面与时长，点击后打开全屏灯箱，视频带原生控制条，可播放/暂停/拖动进度。
 - 图片卡片（海报、文创展板）点击打开大图灯箱，背景使用同图模糊铺底。
 - 灯箱内可用 `←` `→` 切换、`Esc` 关闭；关闭后焦点回到刚才的卡片。
-- 首页「精选」播放的是《快切》（00:08），直接引用 `assets/works/video/mood-quickcut.mp4`，不是占位视频。
+- 首屏右下角的卡片是作品归档入口，点击跳到作品区；原「精选」播放器已移除。
 
 全部作品数据集中在 **[assets/js/works-data.js](assets/js/works-data.js)**，分类、标题、封面、时长、文件路径都在里面。页面结构、灯箱和分类渲染由 **[assets/js/gallery.js](assets/js/gallery.js)** 完成。
 
@@ -95,7 +95,7 @@ python -m http.server 8080
 原始素材继续放在 `作品集/` 下即可，例如：
 
 ```
-作品集/情绪视频/新片子.mp4
+作品集/信息流/新片子.mp4
 ```
 
 网站不会直接播放原始 HEVC / 10-bit 文件，需要先转成浏览器通用的 H.264 MP4。
@@ -105,7 +105,7 @@ python -m http.server 8080
 安装 ffmpeg（或使用你已有的 ffmpeg），然后执行：
 
 ```bash
-ffmpeg -i "作品集/情绪视频/新片子.mp4" \
+ffmpeg -i "作品集/信息流/新片子.mp4" \
   -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2,format=yuv420p" \
   -c:v libx264 -profile:v high -preset veryfast -crf 23 \
   -c:a aac -b:a 160k -ac 2 -ar 48000 \
@@ -197,21 +197,7 @@ ffmpeg -ss 00:00:05 -i "assets/works/video/新片子.mp4" \
 - 首页数据区 `12 / 08 / 11 / 23` 在 `index.html` 的 `.numbers`，通过 `data-count`、`data-pad` 控制。
 - 首屏介绍、关于、服务、联系文案都在 `index.html`，可直接改。
 - 「关于」里的教育、校园、项目、奖项、联系方式在 `.about__resume`；技能标签在 `.about__skills`。
-- 「精选」段落标题「八秒一次呼吸」、说明与引文在 `index.html` 的 `#reel` 段。
-
-### 换掉精选视频
-
-`#reel` 里的 `<video>` 默认指向《快切》。换成另一支时，同时改：
-
-```html
-<video src="assets/works/video/你的片子.mp4"
-       poster="assets/works/poster/你的封面.jpg"
-       playsinline preload="metadata" loop></video>
-```
-
-并把标题、时长、`reel__duration` 初始文案和 `reel__byline` 一起改掉。
-
-### 换掉「关于」图片
+- 首屏右下角的归档卡片在 `.hero__reel`，文字在 `index.html`。
 
 ### 修改「关于」档案卡
 
@@ -241,20 +227,20 @@ ffmpeg -ss 00:00:05 -i "assets/works/video/新片子.mp4" \
 
 ```
 .
-├── index.html                  # 页面结构、文案、关于（简历）、首屏、精选、联系
+├── index.html                  # 页面结构、文案、关于（简历）、首屏、联系
 ├── assets/
 │   ├── css/
-│   │   ├── style.css           # 设计系统、关于、首屏、精选、服务、联系
+│   │   ├── style.css           # 设计系统、关于、首屏、服务、联系
 │   │   └── gallery.css         # 作品分类、卡片、灯箱、响应式
 │   ├── js/
 │   │   ├── works-data.js       # ★ 所有作品数据
 │   │   ├── gallery.js          # 分类渲染、灯箱、键盘操作
-│   │   └── main.js             # 拆字、光标、火花、marquee、精选播放器等
+│   │   └── main.js             # 拆字、光标、火花、marquee 等
 │   ├── works/
 │   │   ├── video/              # H.264 网页版视频（12 支）
 │   │   ├── poster/             # 视频封面
 │   │   ├── design/             # 海报与文创设计
-│   │   └── hero.jpg            # 首屏背景（来自情绪视频）
+│   │   └── hero.jpg            # 首屏背景（来自情绪短片素材）
 │   ├── img/
 │   │   └── grain.png           # 胶片颗粒
 │   └── favicon.svg

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -66,8 +66,8 @@
     <nav class="nav" aria-label="主导航">
       <a class="nav__link" href="#about"><span class="nav__num">01</span><span class="nav__zh">关于</span><span class="nav__en" data-scramble="ABOUT">ABOUT</span></a>
       <a class="nav__link" href="#work"><span class="nav__num">02</span><span class="nav__zh">作品</span><span class="nav__en" data-scramble="WORK">WORK</span></a>
-      <a class="nav__link" href="#reel"><span class="nav__num">03</span><span class="nav__zh">精选</span><span class="nav__en" data-scramble="FEATURED">FEATURED</span></a>
-      <a class="nav__link" href="#contact"><span class="nav__num">05</span><span class="nav__zh">联系</span><span class="nav__en" data-scramble="CONTACT">CONTACT</span></a>
+      <a class="nav__link" href="#services"><span class="nav__num">03</span><span class="nav__zh">服务</span><span class="nav__en" data-scramble="SERVICES">SERVICES</span></a>
+      <a class="nav__link" href="#contact"><span class="nav__num">04</span><span class="nav__zh">联系</span><span class="nav__en" data-scramble="CONTACT">CONTACT</span></a>
     </nav>
 
     <div class="head-meta">
@@ -111,14 +111,14 @@
           </ul>
         </div>
 
-        <a class="hero__reel" href="#reel" data-cursor="播放" data-magnet style="--magnet: 12px">
+        <a class="hero__reel" href="#work" data-cursor="查看" data-magnet style="--magnet: 12px">
           <span class="hero__reel-img">
-            <img src="assets/works/poster/mood-quickcut.jpg" alt="精选片段《快切》封面" width="1600" height="900">
-            <span class="hero__reel-play" aria-hidden="true"></span>
+            <img src="assets/works/poster/mood-quickcut.jpg" alt="作品归档预览：快切" width="1600" height="900">
+            <span class="hero__reel-play hero__reel-play--arrow" aria-hidden="true">↗</span>
           </span>
           <span class="hero__reel-meta">
-            <span>FEATURED CUT / 快切</span>
-            <span>00:08</span>
+            <span>SELECTED ARCHIVE / 23 WORKS</span>
+            <span>2026</span>
           </span>
         </a>
       </div>
@@ -133,24 +133,24 @@
     <div class="marquee marquee--band" data-marquee data-speed="0.55" aria-hidden="true">
       <div class="marquee__track">
         <div class="marquee__group">
-          <span>校园综艺 <em>CAMPUS SHOW</em></span><span class="sep">✳</span>
-          <span>情绪视频 <em>MOOD CUT</em></span><span class="sep">✳</span>
           <span>信息流 <em>PERFORMANCE</em></span><span class="sep">✳</span>
           <span>口播 <em>TALKING HEAD</em></span><span class="sep">✳</span>
-          <span>AE 特效 <em>MOTION</em></span><span class="sep">✳</span>
           <span>AIGC <em>AI FILM</em></span><span class="sep">✳</span>
-          <span>海报设计 <em>POSTER</em></span><span class="sep">✳</span>
+          <span>AE 特效 <em>MOTION</em></span><span class="sep">✳</span>
+          <span>校园综艺 <em>CAMPUS SHOW</em></span><span class="sep">✳</span>
+          <span>情绪短片 <em>MOOD FILM</em></span><span class="sep">✳</span>
           <span>文创设计 <em>CULTURAL</em></span><span class="sep">✳</span>
+          <span>海报设计 <em>POSTER</em></span><span class="sep">✳</span>
         </div>
         <div class="marquee__group" aria-hidden="true">
-          <span>校园综艺 <em>CAMPUS SHOW</em></span><span class="sep">✳</span>
-          <span>情绪视频 <em>MOOD CUT</em></span><span class="sep">✳</span>
           <span>信息流 <em>PERFORMANCE</em></span><span class="sep">✳</span>
           <span>口播 <em>TALKING HEAD</em></span><span class="sep">✳</span>
-          <span>AE 特效 <em>MOTION</em></span><span class="sep">✳</span>
           <span>AIGC <em>AI FILM</em></span><span class="sep">✳</span>
-          <span>海报设计 <em>POSTER</em></span><span class="sep">✳</span>
+          <span>AE 特效 <em>MOTION</em></span><span class="sep">✳</span>
+          <span>校园综艺 <em>CAMPUS SHOW</em></span><span class="sep">✳</span>
+          <span>情绪短片 <em>MOOD FILM</em></span><span class="sep">✳</span>
           <span>文创设计 <em>CULTURAL</em></span><span class="sep">✳</span>
+          <span>海报设计 <em>POSTER</em></span><span class="sep">✳</span>
         </div>
       </div>
     </div>
@@ -231,45 +231,6 @@
       <noscript><p class="work__hint">作品库由 JavaScript 渲染；启用脚本后查看，或直接浏览 assets/works/ 目录。</p></noscript>
     </section>
 
-    <!-- 03 精选片段 -->
-    <section class="reel section" id="reel">
-      <header class="section-head section-head--tight reveal">
-        <div class="section-head__index"><span>03</span><span data-scramble="FEATURED CUT">FEATURED CUT</span></div>
-        <h2 class="section-head__title">八秒<br>一次呼吸</h2>
-        <p class="section-head__note">情绪视频 / 快切 / 00:08<br>建议全屏，声音开大。</p>
-      </header>
-
-      <div class="reel__stage" id="reelStage" data-reel>
-        <video src="assets/works/video/mood-quickcut.mp4"
-               poster="assets/works/poster/mood-quickcut.jpg"
-               playsinline preload="metadata" loop
-               aria-label="精选片段：快切"></video>
-        <div class="reel__hud" aria-hidden="true">
-          <span class="reel__rec"><i></i>REC</span>
-          <span id="reelTime">00:00:00:00</span>
-          <span>30 FPS · 16:9</span>
-        </div>
-        <div class="reel__corner reel__corner--tl" aria-hidden="true"></div>
-        <div class="reel__corner reel__corner--br" aria-hidden="true"></div>
-
-        <button class="reel__play" id="reelPlay" type="button" aria-label="播放精选片段" data-cursor="播放" data-magnet style="--magnet: 10px">
-          <span class="reel__play-icon" aria-hidden="true"></span>
-          <span class="reel__play-label">PLAY CUT</span>
-        </button>
-
-        <div class="reel__bottom">
-          <div class="reel__progress"><span id="reelProgress"></span></div>
-          <span class="reel__duration" id="reelDuration">00:00 / 00:08</span>
-        </div>
-      </div>
-
-      <div class="reel__caption reveal">
-        <p class="reel__quote">“快切不是快，是让情绪在正确的帧上停一下。”</p>
-        <p class="reel__byline">— 情绪视频 / 快切</p>
-        <p class="reel__placeholder">点击播放键 · 8 秒精选片段</p>
-      </div>
-    </section>
-
     <!-- 数据 -->
     <section class="numbers" aria-label="作品数据">
       <div class="numbers__item reveal">
@@ -294,10 +255,10 @@
       </div>
     </section>
 
-    <!-- 04 服务 -->
+    <!-- 03 服务 -->
     <section class="services section" id="services">
       <header class="section-head reveal">
-        <div class="section-head__index"><span>04</span><span data-scramble="SERVICES">SERVICES</span></div>
+        <div class="section-head__index"><span>03</span><span data-scramble="SERVICES">SERVICES</span></div>
         <h2 class="section-head__title">我能做什么</h2>
         <p class="section-head__note">从 AI 分镜到最终交付，<br>也可以只接手其中一段。</p>
       </header>
@@ -386,10 +347,10 @@
       </div>
     </section>
 
-    <!-- 05 联系 -->
+    <!-- 04 联系 -->
     <section class="contact section" id="contact">
       <header class="section-head reveal">
-        <div class="section-head__index"><span>05</span><span data-scramble="CONTACT">CONTACT</span></div>
+        <div class="section-head__index"><span>04</span><span data-scramble="CONTACT">CONTACT</span></div>
         <h2 class="section-head__title">聊一聊</h2>
         <p class="section-head__note">可接新项目。<br>剪辑、海报、文创、AIGC，都聊。</p>
       </header>
