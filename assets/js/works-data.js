@@ -78,7 +78,7 @@ window.WORK_CATEGORIES = [
     "name": "AIGC",
     "en": "AI FILM",
     "desc": "AI 生成画面与实拍素材的混剪实验。",
-    "layout": "two",
+    "layout": "three",
     "items": [
       {
         "id": "aigc-01",
@@ -105,6 +105,19 @@ window.WORK_CATEGORIES = [
         "height": 900,
         "poster": "assets/works/poster/aigc-02.jpg",
         "src": "assets/works/video/aigc-02.mp4"
+      },
+      {
+        "id": "aigc-03",
+        "kind": "video",
+        "title": "最后一颗子弹",
+        "en": "THE LAST BULLET",
+        "meta": "AIGC / 叙事短片",
+        "duration": "02:45",
+        "ratio": "16 / 9",
+        "width": 1600,
+        "height": 900,
+        "poster": "assets/works/poster/aigc-03.jpg",
+        "src": "assets/works/video/aigc-03.mp4"
       }
     ]
   },
