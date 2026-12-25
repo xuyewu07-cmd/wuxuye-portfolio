@@ -1,5 +1,9 @@
 /* 作品数据 —— 增删作品只需要改这个文件。
-   video 项：src 指向 assets/works/video/*.mp4，poster 指向 assets/works/poster/*.jpg
+   video 项：
+     - bvid：B 站 BV 号（如 "BV1vAW76qEBC"）；填写后优先用 B 站播放器嵌入，留空则回退播放本地 src
+     - biliPage：可选，多 P 投稿时填对应分 P 号（默认 1）
+     - src：本地视频路径 assets/works/video/*.mp4（未填 bvid 时作为兜底）
+     - poster：封面图 assets/works/poster/*.jpg
    image 项：src 指向 assets/works/design/*.jpg
    修改后刷新页面即可，作品区、分类导航与灯箱会自动更新。 */
 window.WORK_CATEGORIES = [
@@ -21,7 +25,8 @@ window.WORK_CATEGORIES = [
         "width": 900,
         "height": 1600,
         "poster": "assets/works/poster/feed-trashbag.jpg",
-        "src": "assets/works/video/feed-trashbag.mp4"
+        "src": "assets/works/video/feed-trashbag.mp4",
+        "bvid": "BV1Y7SuzxELN"
       },
       {
         "id": "feed-laundry",
@@ -34,7 +39,8 @@ window.WORK_CATEGORIES = [
         "width": 900,
         "height": 1600,
         "poster": "assets/works/poster/feed-laundry.jpg",
-        "src": "assets/works/video/feed-laundry.mp4"
+        "src": "assets/works/video/feed-laundry.mp4",
+        "bvid": "BV1Y7SuzxEj2"
       },
       {
         "id": "feed-bread",
@@ -47,7 +53,8 @@ window.WORK_CATEGORIES = [
         "width": 900,
         "height": 1600,
         "poster": "assets/works/poster/feed-bread.jpg",
-        "src": "assets/works/video/feed-bread.mp4"
+        "src": "assets/works/video/feed-bread.mp4",
+        "bvid": "BV1V7Suz4E5P"
       }
     ]
   },
@@ -69,7 +76,8 @@ window.WORK_CATEGORIES = [
         "width": 900,
         "height": 1600,
         "poster": "assets/works/poster/talk-01.jpg",
-        "src": "assets/works/video/talk-01.mp4"
+        "src": "assets/works/video/talk-01.mp4",
+        "bvid": "BV1YESuzRExz"
       }
     ]
   },
@@ -91,7 +99,8 @@ window.WORK_CATEGORIES = [
         "width": 1600,
         "height": 900,
         "poster": "assets/works/poster/aigc-01.jpg",
-        "src": "assets/works/video/aigc-01.mp4"
+        "src": "assets/works/video/aigc-01.mp4",
+        "bvid": "BV1LRWy6mEPY"
       },
       {
         "id": "aigc-02",
@@ -104,7 +113,8 @@ window.WORK_CATEGORIES = [
         "width": 1600,
         "height": 900,
         "poster": "assets/works/poster/aigc-02.jpg",
-        "src": "assets/works/video/aigc-02.mp4"
+        "src": "assets/works/video/aigc-02.mp4",
+        "bvid": "BV1DaWj6ZEFr"
       },
       {
         "id": "aigc-03",
@@ -117,7 +127,8 @@ window.WORK_CATEGORIES = [
         "width": 1600,
         "height": 900,
         "poster": "assets/works/poster/aigc-03.jpg",
-        "src": "assets/works/video/aigc-03.mp4"
+        "src": "assets/works/video/aigc-03.mp4",
+        "bvid": "BV1qSSuzeEU4"
       }
     ]
   },
@@ -139,7 +150,8 @@ window.WORK_CATEGORIES = [
         "width": 1600,
         "height": 900,
         "poster": "assets/works/poster/ae-main.jpg",
-        "src": "assets/works/video/ae-main.mp4"
+        "src": "assets/works/video/ae-main.mp4",
+        "bvid": "BV1iXSuzaEmJ"
       },
       {
         "id": "ae-title1",
@@ -152,7 +164,8 @@ window.WORK_CATEGORIES = [
         "width": 1600,
         "height": 900,
         "poster": "assets/works/poster/ae-title1.jpg",
-        "src": "assets/works/video/ae-title1.mp4"
+        "src": "assets/works/video/ae-title1.mp4",
+        "bvid": "BV17QSuzAEwC"
       },
       {
         "id": "ae-title2",
@@ -165,7 +178,8 @@ window.WORK_CATEGORIES = [
         "width": 1600,
         "height": 900,
         "poster": "assets/works/poster/ae-title2.jpg",
-        "src": "assets/works/video/ae-title2.mp4"
+        "src": "assets/works/video/ae-title2.mp4",
+        "bvid": "BV1aESuzRER1"
       }
     ]
   },
@@ -187,7 +201,8 @@ window.WORK_CATEGORIES = [
         "width": 1600,
         "height": 900,
         "poster": "assets/works/poster/campus-01.jpg",
-        "src": "assets/works/video/campus-01.mp4"
+        "src": "assets/works/video/campus-01.mp4",
+        "bvid": "BV197SuzxEE3"
       }
     ]
   },
@@ -209,7 +224,8 @@ window.WORK_CATEGORIES = [
         "width": 1600,
         "height": 900,
         "poster": "assets/works/poster/mood-timeline.jpg",
-        "src": "assets/works/video/mood-timeline.mp4"
+        "src": "assets/works/video/mood-timeline.mp4",
+        "bvid": "BV1YESuzdETm"
       },
       {
         "id": "mood-quickcut",
@@ -222,7 +238,8 @@ window.WORK_CATEGORIES = [
         "width": 1600,
         "height": 900,
         "poster": "assets/works/poster/mood-quickcut.jpg",
-        "src": "assets/works/video/mood-quickcut.mp4"
+        "src": "assets/works/video/mood-quickcut.mp4",
+        "bvid": "BV1XESuzREv8"
       }
     ]
   },

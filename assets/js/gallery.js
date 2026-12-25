@@ -137,6 +137,7 @@
   const metaEl = document.getElementById('viewerMeta');
   const prevBtn = document.getElementById('viewerPrev');
   const nextBtn = document.getElementById('viewerNext');
+  const extLink = document.getElementById('viewerExt');
   const panel = viewer ? viewer.querySelector('.viewer__panel') : null;
   if (!viewer || !stage) return;
 
@@ -144,8 +145,22 @@
   let lastTrigger = null;
   let closeTimer = 0;
   let activeVideo = null;
+  let activeIframe = null;
 
   const currentItem = () => flat[current];
+
+  function stopMedia() {
+    if (activeVideo) {
+      activeVideo.pause();
+      activeVideo.removeAttribute('src');
+      activeVideo.load();
+      activeVideo = null;
+    }
+    if (activeIframe) {
+      activeIframe.src = 'about:blank';
+      activeIframe = null;
+    }
+  }
 
   function render() {
     const item = currentItem();
@@ -156,16 +171,40 @@
     titleEl.textContent = item.title;
     metaEl.textContent = `${item.en} · ${item.meta}${item.duration ? ` · ${item.duration}` : ''}`;
 
-    if (activeVideo) {
-      activeVideo.pause();
-      activeVideo.removeAttribute('src');
-      activeVideo.load();
-      activeVideo = null;
-    }
+    stopMedia();
     stage.replaceChildren();
-    stage.classList.remove('is-image', 'is-video', 'is-loading');
+    stage.classList.remove('is-image', 'is-video', 'is-bili', 'is-loading', 'is-error');
+    if (extLink) extLink.hidden = true;
 
-    if (item.kind === 'video') {
+    const bvid = typeof item.bvid === 'string' ? item.bvid.trim() : '';
+
+    if (item.kind === 'video' && bvid) {
+      const page = Number(item.biliPage) > 1 ? Math.floor(Number(item.biliPage)) : 1;
+      stage.classList.add('is-video', 'is-bili', 'is-loading');
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&page=${page}&high_quality=1&danmaku=0&autoplay=1`;
+      iframe.title = `${item.title} B站视频`;
+      iframe.allowFullscreen = true;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.referrerPolicy = 'no-referrer';
+      iframe.setAttribute('scrolling', 'no');
+      iframe.setAttribute('frameborder', '0');
+
+      const loader = make('span', 'viewer__loader', 'LOADING');
+      stage.appendChild(iframe);
+      stage.appendChild(loader);
+      iframe.addEventListener('load', () => {
+        stage.classList.remove('is-loading');
+        loader.remove();
+      }, { once: true });
+      activeIframe = iframe;
+
+      if (extLink) {
+        extLink.href = `https://www.bilibili.com/video/${encodeURIComponent(bvid)}/${page > 1 ? `?p=${page}` : ''}`;
+        extLink.hidden = false;
+      }
+    } else if (item.kind === 'video') {
       stage.classList.add('is-video', 'is-loading');
       const video = document.createElement('video');
       video.src = item.src;
@@ -183,6 +222,7 @@
       video.play().catch(() => {});
       video.addEventListener('canplay', () => {
         stage.classList.remove('is-loading');
+        loader.remove();
         video.play().catch(() => {});
       }, { once: true });
       video.addEventListener('error', () => {
@@ -237,14 +277,14 @@
     viewer.classList.remove('is-open');
     document.body.classList.remove('is-locked');
     if (activeVideo) activeVideo.pause();
+    if (activeIframe) {
+      activeIframe.src = 'about:blank';
+      activeIframe = null;
+    }
     closeTimer = window.setTimeout(() => {
       viewer.hidden = true;
       stage.replaceChildren();
-      if (activeVideo) {
-        activeVideo.removeAttribute('src');
-        activeVideo.load();
-        activeVideo = null;
-      }
+      stopMedia();
       if (lastTrigger && lastTrigger.focus) lastTrigger.focus({ preventScroll: true });
     }, 420);
   }
